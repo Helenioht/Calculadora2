@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helenio II - Pro Edition</title>
+    <style>
+        @import url('https://fonts.cdnfonts.com/css/digital-numbers');
+
+        :root {
+            --bg-body: #121212;
+            --calc-bg: #1a1a1a;
+            --gold: #d4af37;
+            --btn-dark: #2a2a2a;
+            --btn-shadow: #000000;
+            --display-green: #00ff41;
+            --tape-bg: #fdfdfd;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #222, #0d0d0d);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.05);
+            width: 360px;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        /* Título Dourado Centralizado */
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .logo {
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5), 0 0 5px rgba(212, 175, 55, 0.3);
+            display: block;
+        }
+
+        /* Botão EXIT reduzido */
+        .exit-btn {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: #444;
+            color: #ccc;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.55rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 0 #000;
+            transition: 0.1s;
+        }
+        .exit-btn:hover { background: #c0392b; color: #fff; }
+        .exit-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #000; }
+
+        /* Fita Vertical Superior */
+        .tape-container {
+            height: 90px;
+            background: var(--tape-bg);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 2px solid #000;
+            overflow-y: auto; /* Rolagem vertical */
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #333;
+            box-shadow: inset 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .tape-container::-webkit-scrollbar { width: 5px; }
+        .tape-container::-webkit-scrollbar-thumb { background: #bbb; border-radius: 10px; }
+
+        .tape-line { border-bottom: 1px dashed #ddd; padding: 2px 0; }
+
+        /* Visor Eletrônico */
+        .display {
+            background-color: #050505;
+            color: var(--display-green);
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-align: right;
+            font-family: 'Digital Numbers', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            border: 1px solid #222;
+            min-height: 40px;
+            box-shadow: inset 0 0 15px rgba(0,255,0,0.05);
+            text-shadow: 0 0 5px rgba(0,255,0,0.2);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* Teclas em 3D Realista */
+        button.key {
+            width: 100%;
+            height: 60px;
+            border-radius: 12px;
+            border: none;
+            background: var(--btn-dark);
+            color: #eee;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 
+                0 6px 0 var(--btn-shadow), 
+                0 10px 20px rgba(0,0,0,0.6);
+            transition: all 0.05s ease;
+        }
+
+        button.key:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--btn-shadow);
+        }
+
+        .key-op { color: #f39c12; }
+        .key-mem { color: #3498db; font-size: 0.8rem; height: 45px; box-shadow: 0 4px 0 var(--btn-shadow) !important; }
+        .span-2 { grid-column: span 2; }
+
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div class="header">
+        <span class="logo">HELENIO II</span>
+        <button class="exit-btn" onclick="exitApp()">EXIT</button>
+    </div>
+    
+    <div class="tape-container" id="tape">
+        <div class="tape-line">INÍCIO DA FITA</div>
+    </div>
+    
+    <div class="display" id="display">0</div>
+
+    <div class="grid">
+        <button class="key key-mem" onclick="mFunc('MC')">MC</button>
+        <button class="key key-mem" onclick="mFunc('MR')">MR</button>
+        <button class="key key-mem" onclick="mFunc('M+')">M+</button>
+        <button class="key key-mem" onclick="mFunc('M-')">M-</button>
+
+        <button class="key key-op" onclick="clearDisp()">AC</button>
+        <button class="key key-op" onclick="addOp('/')">÷</button>
+        <button class="key key-op" onclick="addOp('*')">×</button>
+        <button class="key key-op" onclick="del()">DEL</button>
+
+        <button class="key" onclick="addNum('7')">7</button>
+        <button class="key" onclick="addNum('8')">8</button>
+        <button class="key" onclick="addNum('9')">9</button>
+        <button class="key key-op" onclick="addOp('-')">-</button>
+
+        <button class="key" onclick="addNum('4')">4</button>
+        <button class="key" onclick="addNum('5')">5</button>
+        <button class="key" onclick="addNum('6')">6</button>
+        <button class="key key-op" onclick="addOp('+')">+</button>
+
+        <button class="key" onclick="addNum('1')">1</button>
+        <button class="key" onclick="addNum('2')">2</button>
+        <button class="key" onclick="addNum('3')">3</button>
+        <button class="key key-op" style="background: #2c3e50;" onclick="compute()">=</button>
+
+        <button class="key span-2" onclick="addNum('0')">0</button>
+        <button class="key" onclick="addNum('.')">.</button>
+    </div>
+</div>
+
+<script>
+    let currentInput = '0';
+    let memory = 0;
+    const displayEl = document.getElementById('display');
+    const tapeEl = document.getElementById('tape');
+
+    function updateDisplay() {
+        displayEl.innerText = currentInput;
+    }
+
+    function addNum(n) {
+        if (currentInput === '0' && n !== '.') currentInput = n;
+        else currentInput += n;
+        updateDisplay();
+    }
+
+    function addOp(op) {
+        if (!currentInput.endsWith(' ')) {
+            currentInput += ' ' + op + ' ';
+            updateDisplay();
+        }
+    }
+
+    function clearDisp() { currentInput = '0'; updateDisplay(); }
+
+    function del() {
+        if (currentInput.endsWith(' ')) currentInput = currentInput.slice(0, -3);
+        else currentInput = currentInput.slice(0, -1);
+        if (currentInput === '') currentInput = '0';
+        updateDisplay();
+    }
+
+    function compute() {
+        try {
+            const result = eval(currentInput.replace(/×/g, '*').replace(/÷/g, '/'));
+            logToTape(currentInput + " = " + result);
+            currentInput = result.toString();
+            updateDisplay();
+        } catch {
+            currentInput = "ERR"; updateDisplay();
+            setTimeout(clearDisp, 1000);
+        }
+    }
+
+    function logToTape(entry) {
+        const div = document.createElement('div');
+        div.className = 'tape-line';
+        div.innerText = "> " + entry;
+        tapeEl.appendChild(div);
+        tapeEl.scrollTop = tapeEl.scrollHeight; // Auto-scroll para baixo
+    }
+
+    function mFunc(type) {
+        let val = parseFloat(currentInput) || 0;
+        if (type === 'MC') { memory = 0; logToTape("MC: CLEAR"); }
+        if (type === 'MR') { currentInput = memory.toString(); updateDisplay(); }
+        if (type === 'M+') { memory += val; logToTape("M+: " + val); }
+        if (type === 'M-') { memory -= val; logToTape("M-: " + val); }
+    }
+
+    function exitApp() {
+        if (confirm("Deseja encerrar o Helenio II?")) {
+            window.location.href = "about:blank";
+        }
+    }
+</script>
+
+</body>
+</html>
