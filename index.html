@@ -22,8 +22,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 20px 0;
+            box-sizing: border-box;
             font-family: 'Segoe UI', sans-serif;
         }
 
@@ -141,6 +143,23 @@
         .key-mem { color: #3498db; font-size: 0.8rem; height: 45px; box-shadow: 0 4px 0 var(--btn-shadow) !important; }
         .span-2 { grid-column: span 2; }
 
+        /* Seção da Imagem no Final */
+        .app-footer-image {
+            margin-top: 20px;
+            text-align: center;
+            border-top: 1px solid #2a2a2a;
+            padding-top: 15px;
+        }
+
+        .app-footer-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            display: block;
+            margin: 0 auto;
+        }
+
     </style>
 </head>
 <body>
@@ -185,6 +204,13 @@
 
         <button class="key span-2" onclick="addNum('0')">0</button>
         <button class="key" onclick="addNum('.')">.</button>
+    </div>
+
+    <!-- Imagem Adicionada ao Final do Aplicativo -->
+    <div class="app-footer-image">
+        <a href="https://ibb.co/j9X6VG9B" target="_blank" rel="noopener noreferrer">
+            <img src="https://ibb.co/j9X6VG9B" alt="Imagem do Aplicativo" onerror="this.onerror=null; this.src='https://i.ibb.co/j9X6VG9B/image.jpg';">
+        </a>
     </div>
 </div>
 
